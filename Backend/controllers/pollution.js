@@ -117,7 +117,7 @@ const getmessage=async(aqi,username)=>{
     return results
   }
 const opendata=async(lat, lon)=>{
-    const SerialNumber=adsfna
+    const SerialNumber="123456"
     const apikey = "REDACTED_OPENWEATHER"
     url = `http://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${apikey}`
     const response = await fetch(url)
