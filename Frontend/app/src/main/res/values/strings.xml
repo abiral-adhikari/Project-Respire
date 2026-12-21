@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Respire</string>
+    <string name="com_auth0_domain">REDACTED</string>
+    <string name="com_auth0_client_id">REDACTED</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+</resources>
