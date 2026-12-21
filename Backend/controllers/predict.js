@@ -11,7 +11,7 @@ const getpredictions= async(req,res)=>{
     return res.status(200).json(predictions)
 }
 const opendata=async(lat,lon)=>{
-        const apikey = "REDACTED_OPENWEATHER"
+        const apikey = process.env.OPENWEATHER_API_KEY
         // while deconstucting an object the field/key name must be same else undefined
         const{start,end}= await gettime()
         // console.log(start,end)
@@ -27,7 +27,7 @@ const opendata=async(lat,lon)=>{
             }
         for(i=start;i<=end;i+=86400){
             j=i+86400
-            url = `http://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&start=${i}&end=${j}&&appid=${apikey}`
+            url = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&start=${i}&end=${j}&&appid=${apikey}`
             const response = await fetch(url)
             // response.json reuturns a promise so consol.log(response.json) results pending promise
             const data = await response.json()
@@ -136,7 +136,7 @@ return result
 
 
 const getdata=async(lat,lon)=>{
-    apikey="REDACTED_BREEZOMETER"
+    const apikey = process.env.BREEZOMETER_API_KEY;
     const features='breezometer_aqi,local_aqi,health_recommendations,sources_and_effects,pollutants_concentrations,pollutants_aqi_information'
     const url=`https://api.breezometer.com/air-quality/v2/current-conditions?lat=${lat}&lon=${lon}&key=${apikey}&features=${features}`
     const response=await fetch(url)
@@ -147,10 +147,10 @@ const getdata=async(lat,lon)=>{
 }
 
 const pollutiondatas= async(req,res)=>{
-    apikey="REDACTED_WAQI"
+    const apikey = process.env.WAQI_TOKEN;
     try {
         const{lat,lon}=req.body
-        const url = `https://api.waqi.info/feed/geo:${lat};${lon}/?token=REDACTED_WAQI`;
+        const url = `https://api.waqi.info/feed/geo:${lat};${lon}/?token=${apikey}`;
         const response = await fetch(url);
         const data= await response.json()
         // console.log(data)

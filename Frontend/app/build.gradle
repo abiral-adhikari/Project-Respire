@@ -15,6 +15,9 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        resValue "string", "com_auth0_domain", project.findProperty("RESPIRE_AUTH0_DOMAIN") ?: "example.invalid"
+        resValue "string", "com_auth0_client_id", project.findProperty("RESPIRE_AUTH0_CLIENT_ID") ?: ""
+        resValue "string", "api_base_url", project.findProperty("RESPIRE_API_BASE_URL") ?: "https://example.invalid/"
         manifestPlaceholders = [auth0Domain: "@string/com_auth0_domain", auth0Scheme: "demo"]
     }
     buildFeatures {

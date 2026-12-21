@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.venv/
+.DS_Store
+.idea/
+token pass.txt
+local.properties
+Landing Page for Godaddy Domain/config.js
+Landing Page for Godaddy Domain/history_config.js

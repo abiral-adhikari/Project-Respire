@@ -125,8 +125,8 @@ const getmessage=async(aqi,username)=>{
 }
 const opendata=async(lat, lon)=>{
   const SerialNumber="11223344"
-  const apikey = "REDACTED_OPENWEATHER"
-  url = `http://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${apikey}`
+  const apikey = process.env.OPENWEATHER_API_KEY
+  url = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${apikey}`
   const response = await fetch(url)
   const updatecount=await Device.findOneAndUpdate({SerialNumber: SerialNumber},{$inc:{points:1}})
   const usercheck=await Device.findOne({SerialNumber: SerialNumber})
@@ -139,8 +139,8 @@ const opendata=async(lat, lon)=>{
 const hederadata=async(lat, lon)=>{
 // console.log(0,myAccountId)
   const SerialNumber="123456"
-  const apikey = "REDACTED_OPENWEATHER"
-  url = `http://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${apikey}`
+  const apikey = process.env.OPENWEATHER_API_KEY
+  url = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${apikey}`
   const response = await fetch(url)
   const updatecount=await Device.findOneAndUpdate({SerialNumber: SerialNumber},{$inc:{points:1}})
   const usercheck=await Device.findOne({SerialNumber: SerialNumber})

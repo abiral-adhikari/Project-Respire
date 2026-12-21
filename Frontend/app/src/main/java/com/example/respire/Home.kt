@@ -68,7 +68,7 @@ class Home : Fragment() {
     private fun getMyData() {
         val retrofitBuilder = Retrofit.Builder()
             .addConverterFactory(GsonConverterFactory.create())
-            .baseUrl("https://example.invalid/")
+            .baseUrl(getString(R.string.api_base_url))
             .build()
             .create(ApiInterface::class.java)
 

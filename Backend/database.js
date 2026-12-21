@@ -3,7 +3,7 @@ const mongoose=require("mongoose");
 const {MongoClient,ServerApiVersion} = require('mongodb');
 
 
-const url="mongodb://127.0.0.1:27017/respire";
+const url = process.env.DATABASE || "mongodb://127.0.0.1:27017/respire";
 // const client = new MongoClient(url, {
 //     serverApi: {
 //       version: ServerApiVersion.v1,

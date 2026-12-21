@@ -4,7 +4,7 @@ const cors=require("cors")
 const bodypaser=require("body-parser")
 const app=express()
 dbconnect();
-const PORT =80;
+const PORT = process.env.PORT || 8080;
 const middleware=()=>{
     app.use(express.json())
     app.use((req, res,next)=>{
@@ -24,7 +24,7 @@ const corsOptions = {
 app.use(cors(corsOptions));
 //port listening to info
 const listen=() => {
-    app.listen(80,'0.0.0.0',()=>{
+    app.listen(PORT,'127.0.0.1',()=>{
     console.log(`Listening on Port ${PORT}`);
 })}
 listen();
