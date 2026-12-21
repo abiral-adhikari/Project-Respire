@@ -1,60 +1,65 @@
-# Project Respire
+# Respire - Clean Air, Bright Futures
 
-Respire is a team project for exploring air pollution at a specific location. The API turns coordinates into air quality readings, the Android app displays local conditions, and a Streamlit dashboard compares sensor measurements with model predictions.
+![Respire Logo](Respire.png) <!-- Replace with a link to your project's logo -->
 
-<img src="Respire.png" alt="Respire" width="320">
+## Table of Contents
 
-## My contribution
+- [Overview](#overview)
+- [Folders](#folders)
+- [Technologies Used](#technologies-used)
+- [Features](#features)
+- [Getting Started](#getting-started)
+- [Contributing](#contributing)
+- [License](#license)
 
-I built the [Node.js API](Backend/) for account and device registration, air quality lookups and pollutant estimates. I also implemented [device rankings with Redis](Backend/controllers/redis.js) and worked on the [Hedera testnet rewards](Backend/controllers/transaction.js).
+## Overview
 
-[Abiral Adhikari’s commits](https://github.com/abiral-adhikari/Project-Respire/commits/main/?author=abiral-adhikari) · [Team history](https://github.com/abiral-adhikari/Project-Respire/commits/main/)
+"Respire" is an innovative project committed to combating air pollution and ensuring that every individual has access to clean and healthy air. Our comprehensive solution leverages cutting-edge technologies, including IoT, machine learning, blockchain, and mobile applications, to empower users with real-time air quality information and actionable insights.
 
-## Explore the project
+### Key Features
 
-| Component | What to look at |
-| --- | --- |
-| [Backend](Backend/routes/routes.js) | Express routes for pollution data, predictions, accounts, devices, rankings and rewards |
-| [Android app](Frontend/) | Kotlin screens for locations, local readings and user profiles |
-| [Model comparison](Streamlit/) | Error analysis, R² scores and measured versus predicted values for OPC and PJ sensors |
-| [Hardware](Circuit_Design_and_BOM/) | Circuit schematics and bill of materials |
-| [Web interface](Landing%20Page%20for%20Godaddy%20Domain/) | Location search, air quality and historical charts |
+- Real-time Air Quality Monitoring
+- Machine Learning Analysis and Visualization using Streamlit
+- Blockchain-Based Reward System
+- Web and Android Applications
+- Location Mapping with OpenStreetMap
+- Secure Authentication with Auth0
 
-## Preview the web interface
+## Folders
 
-From the repository root, serve the static pages locally.
+- **Frontend**: Contains code and resources for the project's web and mobile app frontends.
+- **Backend**: Houses the backend server code implemented using Node.js and JavaScript.
+- **Godaddy Domain**: Relevant files and landing page for our domain registration.
+- **Streamlit**: Frontend files and code related to the Streamlit framework for machine learning analysis.
+- **Circuit_Design_and_BOM**: Design and documentation for IoT device circuits also contains a list of materials required for your IoT device..
 
-```sh
-cd "Landing Page for Godaddy Domain"
-cp config.example.js config.js
-cp history_config.example.js history_config.js
-python3 -m http.server 8081 --bind 127.0.0.1
-```
+## Technologies Used
 
-Open [the landing page](http://127.0.0.1:8081/). Live lookups use AirVisual and OpenWeather in `config.js` and Weatherbit in `history_config.js`. Browser configuration is visible to visitors. Use only keys intended for client access.
+- Backend: Node.js, JavaScript
+- Mobile App: Kotlin
+- Database: MongoDB
+- Blockchain: Hedera Hashgraph
+- Location Mapping: OpenStreetMap (OSM)
+- Authentication: Auth0
+- Design and Graphics: Figma, Canva
 
-## Run the API
+## Getting Started
 
-From the repository root, install Node.js dependencies and prepare a development configuration.
+To get started with "Respire," follow these steps:
 
-```sh
-cd Backend
-npm ci
-cp .env.example .env
-```
+1. Clone the repository: `git clone https://github.com/felixop7/Project-Respire`
+2. Set up the backend server using Node.js.
+3. Set up the frontend for web and mobile using the Kotlin.
+4. Configure MongoDB and Auth0 as per the provided documentation.
+5. Integrate Hedera Hashgraph for the reward system.
+6. Deploy your application to your preferred hosting service.
 
-Start MongoDB and Redis locally or set `DATABASE` and `REDIS_URL` in `.env`. Set a random `SECRET` for JWTs. The API initializes the Hedera testnet client at startup, so supply a development `MY_ACCOUNT_ID` and `MY_PRIVATE_KEY`. Air quality lookups use `OPENWEATHER_API_KEY`.
+For detailed installation and usage instructions, refer to the individual folders in this repository.
 
-Run `npm start`. In another terminal, request a reading for a pair of coordinates.
+## Contributing
 
-```sh
-curl -X POST http://127.0.0.1:8080/api/pollution \
-  -H 'Content-Type: application/json' \
-  -d '{"lat":27.7172,"lon":85.3240}'
-```
-
-This is a prototype. Use test accounts and keep the API local. The Android and Streamlit modules have separate setup notes in their folders.
+We welcome contributions from the community! If you'd like to contribute to "Respire," please follow our [Contributing Guidelines](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE)
+This project is licensed under the [MIT License](LICENSE).
